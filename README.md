@@ -6,7 +6,7 @@ A desktop Sudoku game written in Rust, using [GPUI](https://www.gpui.rs/) for th
 
 ## Requirements
 
-- Rust 1.85 or newer (the crate uses the 2024 edition)
+- Rust 1.100 or newer (GPUI 0.3 needs it)
 - Linux: works under both Wayland and X11. GPUI needs some system development
   libraries to build; if the build fails, the error message names the missing ones.
 
