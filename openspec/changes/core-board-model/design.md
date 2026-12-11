@@ -41,8 +41,9 @@ layer must not see internals, and a library makes the boundary explicit now.
 ### Shape type
 `Shape { box_rows: u8, box_cols: u8 }`, created only through
 `Shape::new(box_rows, box_cols) -> Result<Shape, ShapeError>`, which checks the
-2–6 range. It is `Copy` and provides `side()`, `cell_count()` and
-`box_index(Position)`. `u8` is enough: the largest value is 36 (side and
+2–6 range. It is `Copy` and provides `side()` and `cell_count()`. A
+position reports its own box with `Position::box_index()`: since a position
+carries its shape (see below), this can't be asked with the wrong shape. `u8` is enough: the largest value is 36 (side and
 digits); cell indices use `usize`.
 
 Box index for a cell: `(row / box_rows) * (side / box_cols) + col / box_cols`.
@@ -67,7 +68,8 @@ runtime, so this would need a dispatch over all 25 shapes).
 
 Public operations:
 - `Board::new(shape, givens: impl IntoIterator<Item = (Position, Digit)>)`
-- `cell(Position) -> Cell`
+- `cell(Position) -> Result<Cell, BoardError>` (fails with `ShapeMismatch`
+  for a position made for another shape)
 - `enter(Position, Digit) -> Result<(), BoardError>`
 - `clear(Position) -> Result<(), BoardError>`
 - `conflicts() -> Vec<Position>` (reading order, each position once)
