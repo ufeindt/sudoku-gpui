@@ -1,0 +1,24 @@
+name: Release Please
+
+# After every merge to main, open or update the release PR (version bump in
+# Cargo.toml/Cargo.lock plus CHANGELOG.md). Merging that PR tags the release
+# and creates a GitHub release.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@v5
+        with:
+          # PRs opened with the default GITHUB_TOKEN don't trigger CI. Add a
+          # RELEASE_PLEASE_TOKEN secret (PAT or GitHub App token) to change that.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

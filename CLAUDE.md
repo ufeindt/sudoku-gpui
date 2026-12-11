@@ -61,6 +61,15 @@ Before calling a change done, run tests, clippy and fmt. All three must pass.
     72 characters, e.g. `feat(board): detect conflicts in boxes`.
   - Breaking changes get a `!` after the type/scope and a `BREAKING CHANGE:`
     footer.
+- Pull requests are squash-merged, so the PR title becomes the commit on
+  `main` and must follow the same format. CI checks it.
+- Releases are automated by release-please, which works out the next version
+  from the commit types. Never edit the version in `Cargo.toml` or
+  `CHANGELOG.md` by hand.
+- Git hooks are managed by [pre-commit](https://pre-commit.com) in
+  `.pre-commit-config.yaml`: file checks and `cargo fmt` on commit, the
+  commit message format on commit-msg, clippy and tests on push. Enable them
+  once per clone with `pre-commit install`. CI runs the same pre-commit hooks.
 
 ## Rust style
 - Write idiomatic Rust and keep clippy clean. Don't add `#[allow]` without a
