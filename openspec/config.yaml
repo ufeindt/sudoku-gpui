@@ -2,7 +2,23 @@ schema: spec-driven
 
 rules:
   tasks:
-    - Order tasks test-first: each behavior gets a "write failing test" task before its implementation task
+    - 'Order tasks test-first: each behavior gets a "write failing test" task before its implementation task'
+
+lifecycle:
+  actions:
+    create-branch:
+      title: Create a branch for the change
+      instructions: |
+        Before creating the change, switch to a new branch for it, following
+        the branch naming rules in CLAUDE.md: `<type>/<change-name>`, where
+        `<type>` matches the kind of change (e.g. `feat/core-board-model`).
+        Branch from an up-to-date `main` (run `git pull` on `main` first).
+        If the working tree has uncommitted changes, stop and ask the user.
+        If you are already on a branch made for this change, stay on it.
+  triggers:
+    - on: change.create.before
+      action: create-branch
+      mode: auto
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

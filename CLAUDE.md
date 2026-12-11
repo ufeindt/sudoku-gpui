@@ -46,6 +46,22 @@ Before calling a change done, run tests, clippy and fmt. All three must pass.
   the behavior they check, e.g. `rejects_duplicate_in_row`.
 - Test behavior through the public API, not internal details.
 
+## Git
+- Never commit directly to `main`. Each piece of work, including each new
+  OpenSpec change, gets its own branch from an up-to-date `main`.
+- Branch names: `<type>/<short-kebab-description>`, using the commit types
+  below. For an OpenSpec change, use the change name, e.g.
+  `feat/core-board-model`.
+- Commit messages follow Conventional Commits:
+  `<type>(<optional scope>): <summary>`.
+  - Types: `feat`, `fix`, `refactor`, `test`, `docs`, `style`, `perf`,
+    `build`, `ci`, `chore`.
+  - Scope is the area touched, e.g. `board`, `symbols`, `ui`, `openspec`.
+  - Summary is in the imperative mood, lower case, no trailing period, at most
+    72 characters, e.g. `feat(board): detect conflicts in boxes`.
+  - Breaking changes get a `!` after the type/scope and a `BREAKING CHANGE:`
+    footer.
+
 ## Rust style
 - Write idiomatic Rust and keep clippy clean. Don't add `#[allow]` without a
   comment saying why.
