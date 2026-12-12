@@ -2,8 +2,12 @@ name: PR title
 
 # PRs are squash-merged, so the title becomes the commit on main that
 # release-please reads. It must follow Conventional Commits.
+#
+# Uses `pull_request`, not `pull_request_target`: GitHub blocks the latter on
+# public repos by default, and checking the title only needs a read-only token,
+# which `pull_request` provides even for PRs from forks.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
