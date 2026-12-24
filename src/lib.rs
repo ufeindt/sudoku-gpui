@@ -5,4 +5,6 @@
 #![warn(missing_docs)]
 
 pub mod board;
+pub mod game;
+pub mod puzzle;
 pub mod symbols;
