@@ -243,28 +243,13 @@ impl std::error::Error for BoardError {}
 #[cfg(test)]
 pub(crate) mod test_support {
     use super::*;
-    use crate::symbols::from_symbol;
+    use crate::puzzle::parse_puzzle;
 
-    /// The character that marks an empty cell in [`board_from_rows`].
-    pub(crate) const EMPTY: char = '.';
-
-    /// Builds a board of `box_rows × box_cols` boxes from one string of
-    /// symbols per row, with [`EMPTY`] for empty cells. Every digit is a
-    /// given.
+    /// Builds a board of `box_rows × box_cols` boxes from one string per row,
+    /// in the puzzle text format. Every digit is a given.
     pub(crate) fn board_from_rows(box_rows: u8, box_cols: u8, rows: &[&str]) -> Board {
         let shape = Shape::new(box_rows, box_cols).unwrap();
-        assert_eq!(rows.len(), usize::from(shape.side()), "row count");
-        let mut givens = Vec::new();
-        for (row, line) in (0..).zip(rows) {
-            assert_eq!(line.chars().count(), usize::from(shape.side()), "row {row}");
-            for (col, symbol) in (0..).zip(line.chars()) {
-                if symbol != EMPTY {
-                    let digit = from_symbol(shape, symbol).unwrap();
-                    givens.push((shape.position(row, col).unwrap(), digit));
-                }
-            }
-        }
-        Board::new(shape, givens).unwrap()
+        parse_puzzle(shape, &rows.join("\n")).unwrap()
     }
 }
 

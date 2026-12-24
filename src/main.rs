@@ -1,3 +1,7 @@
+//! The Sudoku desktop application.
+
+mod ui;
+
 fn main() {
-    println!("Hello, world!");
+    ui::run();
 }

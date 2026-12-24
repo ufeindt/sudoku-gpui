@@ -112,7 +112,7 @@ main.rs ----> ui.rs: run() opens the window, registers key bindings
                |
                v
           SudokuApp (Entity, Render)
-            game: Game
+            game: Result<Game, PuzzleError>
             puzzle: usize            // index into builtin_puzzles()
             focus_handle: FocusHandle
                |
@@ -130,12 +130,12 @@ main.rs ----> ui.rs: run() opens the window, registers key bindings
 - Each cell has `on_mouse_down` that calls `game.select(position)`.
 - Cell styling is computed by a plain function in the UI module, with no
   gpui types:
-  `cell_style(game, position) -> CellStyle { kind: Given|Entered|Empty,
-  selected, conflict, thick_right, thick_bottom }`.
+  `cell_style(game, conflicts, position) -> CellStyle { kind:
+  Given|Entered|Empty, selected, conflict, thick_right, thick_bottom }`.
   It's unit-tested directly, which covers the 2×3 box-border orientation
   and conflict marking without rendering.
-  `conflicts()` is called once per render and collected into a set, rather
-  than once per cell.
+  `conflicts()` is called once per render, collected into a set and passed
+  in, rather than called once per cell.
 - A thick edge goes on the right of column `c` when `(c + 1) % box_cols == 0`
   and it isn't the last column, and on the bottom of row `r` when
   `(r + 1) % box_rows == 0` and it isn't the last row. The outer border
@@ -143,6 +143,9 @@ main.rs ----> ui.rs: run() opens the window, registers key bindings
 - Choosing a picker button replaces `game` with `Game::new(puzzle.load())`
   and refocuses the board. If loading fails, the window shows the error text
   instead of the grid.
+
+- In gpui 0.3.0, `App::open_window` returns a `Task`, so `run()` awaits it in
+  a spawned task and quits if the window can't be opened.
 
 ### UI tests
 Integration-style `#[gpui::test]` tests in the UI module use
